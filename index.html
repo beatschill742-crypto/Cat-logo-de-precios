@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Pases Digitales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP */
+* {
+  box-sizing: border-box;
+}
+
+p {
+  margin: 0;
+  margin-bottom: 15px;
+}
+
+/* Base de la presentación: Apiladas con espacios (scroll nativo) */
+body {
+  background-color: #e5e0d8;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 0;
+  place-items: center;
+}
+
+/* Contenedor de Slide Estricto */
+.slide-container {
+  align-items: center;
+  background-color: #faf8f5;
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Montserrat', sans-serif;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px;
+  position: relative;
+  width: 1280px;
+  border: 1px solid #efeae1;
+}
+
+/* Patrón de fondo elegante */
+.slide-container::before {
+  content: '';
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 0;
+  background-image: radial-gradient(#d4af37 0.6px, transparent 0.6px);
+  background-size: 30px 30px;
+  opacity: 0.12;
+}
+
+.slide-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. CONSISTENT TYPOGRAPHY */
+.slide-container h1,
+.slide-container h2,
+.slide-container h3,
+.slide-container th {
+  color: #600000;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  margin: 0;
+}
+
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container td,
+.slide-container .bleed-text-side p {
+  color: #374151;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.slide-container h1 {
+  font-size: 80px;
+  letter-spacing: 2px;
+}
+
+.slide-container .slide-title {
+  font-size: 40px;
+  margin-bottom: 40px;
+  text-align: left;
+  width: 100%;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 15px;
+}
+
+.slide-container h3 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container td {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.slide-container .subtitle {
+  font-size: 26px;
+  font-weight: 500;
+  margin: 20px auto;
+  color: #b38728;
+  letter-spacing: 1px;
+}
+
+.slide-container .content-area {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+/* 3. LAYOUT DEFINITIONS */
+.title-layout {
+  text-align: center;
+}
+
+.two-column {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  width: 100%;
+}
+
+.two-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.two-column li {
+  margin-bottom: 18px;
+  padding-left: 30px;
+  position: relative;
+  font-weight: 500;
+}
+
+.two-column li::before {
+  content: '✧';
+  color: #d4af37;
+  position: absolute;
+  left: 0;
+  font-size: 20px;
+}
+
+.image-wrapper {
+  border-radius: 8px;
+  height: 400px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(96,0,0,0.15);
+  border: 1px solid #d4af37;
+}
+
+.image-wrapper img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.tiled-content {
+  align-items: stretch;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  width: 100%;
+}
+
+.tile {
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+  border-bottom: 4px solid #d4af37;
+}
+
+.tile .icon {
+  color: #600000;
+  font-size: 50px;
+  margin-bottom: 25px;
+}
+
+.image-tile {
+  flex: 1;
+  text-align: center;
+}
+
+.image-tile .image-wrapper {
+  height: 250px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  border: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Bleed Image Right */
+.slide-container.bleed-image-layout {
+  align-items: start;
+  display: grid;
+  gap: 50px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+
+.slide-container.bleed-image-layout > .content-container {
+  padding: 60px 0 60px 60px;
+}
+
+.slide-container.bleed-image-layout > .image-container {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide-container.bleed-image-layout img.bleed-image-side {
+  border-radius: 0 8px 8px 0;
+  display: block;
+  height: 720px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.slide-container.bleed-image-layout .bleed-text-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Table Layout */
+.table-layout { width: 100%; }
+.table-layout table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.table-layout th, .table-layout td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 25px;
+  text-align: left;
+}
+.table-layout th {
+  background-color: #600000;
+  color: #ffffff;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+.table-layout tr:nth-child(even) { background-color: #faf8f5; }
+.table-layout tr:last-child td { border-bottom: none; }
+.table-layout td.gold-text {
+  color: #b38728;
+  font-weight: 700;
+  font-size: 24px;
+}
+.table-layout td strong {
+  color: #1f2937;
+  font-size: 20px;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1>Accesos VIP</h1>
+        <p class="subtitle">Digitalizando la Experiencia de tus Eventos</p>
+        <p style="margin-top: 40px; font-size: 16px; letter-spacing: 2px; color: #9ca3af; text-transform: uppercase; font-weight: bold;">Catálogo de Servicios Premium</p>
+    </div>
+</div>
+
+<!-- Slide 2: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide2">
+    <div class="content-container">
+        <h2 class="slide-title" style="border:none; margin-bottom: 20px;">La Era Digital</h2>
+        <div class="content-area">
+            <div class="bleed-text-side">
+                <h3 style="color: #d4af37; font-size: 22px; text-transform: uppercase; letter-spacing: 1px;">Evolucionando el protocolo</h3>
+                <p>Las invitaciones impresas son costosas y terminan desechadas. Hemos evolucionado hacia un sistema totalmente ecológico, interactivo y cien por ciento seguro.</p>
+                <p>Desde la palma de su mano, los invitados tienen toda la información vital, mientras que los anfitriones y coordinadores mantienen el control absoluto del acceso mediante nuestra tecnología QR de última generación.</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop" alt="Smartphone displaying a digital wedding invitation">
+    </div>
+</div>
+
+<!-- Slide 3: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Beneficios Principales</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>Ecológico</h3>
+                <p>Ahorro total en papel, impresiones y logística de envíos. Una solución sustentable, instantánea y elegante enviada directamente por WhatsApp a cada invitado.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-qrcode"></i></div>
+                <h3>Seguridad</h3>
+                <p>Códigos QR únicos por persona o por familia. Eliminamos la posibilidad de pases falsos o "colados" en recepción, agilizando el protocolo de entrada.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h3>Comodidad</h3>
+                <p>El invitado tiene ubicación GPS, mesa asignada e información de regalos en un solo clic. Cero llamadas perdidas en el tráfico preguntando direcciones.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Image_Right_Text_Left -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Paquete Plata <span style="font-size: 20px; color: #d4af37; vertical-align: middle; margin-left: 15px;">(Básico)</span></h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p style="margin-bottom: 25px; font-weight: 500;">Ideal para eventos íntimos o presupuestos ajustados que buscan practicidad sin perder distinción.</p>
+                <ul>
+                    <li><strong>Diseño Web:</strong> Invitación digital responsiva con los colores temáticos del evento.</li>
+                    <li><strong>Datos Clave:</strong> Fecha, hora y lugar visible y muy estético.</li>
+                    <li><strong>GPS Integrado:</strong> Botón directo a Google Maps / Waze para evitar contratiempos en la ruta.</li>
+                    <li><strong>Confirmación:</strong> Sistema digital integrado para confirmar asistencia de manera directa.</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" alt="Happy newlywed couple outdoors">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Image_Right_Text_Left -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Paquete Oro <span style="font-size: 20px; color: #d4af37; vertical-align: middle; margin-left: 15px;">(Premium / Más Vendido)</span></h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Event hostess scanning QR code">
+                </div>
+            </div>
+            <div>
+                <p style="margin-bottom: 25px; font-weight: 500;">Control total en recepción. Perfecto para Bodas y XV Años de alta exigencia.</p>
+                <ul>
+                    <li><strong>Todo lo del Plata, más:</strong></li>
+                    <li><strong>Pases Únicos (QR):</strong> Código escaneable intransferible por invitado y acompañantes.</li>
+                    <li><strong>Mesa Asignada:</strong> El pase muestra el número exacto de su mesa.</li>
+                    <li><strong>Pantalla Hostess:</strong> Sistema de validación rápida (verde ✅) en la recepción.</li>
+                    <li><strong>Mesa de Regalos:</strong> Integración de tiendas departamentales o cuenta CLABE.</li>
+                    <li><strong>Música Ambiental:</strong> Canción temática al visualizar la invitación.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Image_Right_Text_Left -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Paquete Diamante <span style="font-size: 20px; color: #d4af37; vertical-align: middle; margin-left: 15px;">(VIP)</span></h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p style="margin-bottom: 25px; font-weight: 500;">La experiencia de lujo absoluto. Para eventos que buscan impactar con innovación tecnológica.</p>
+                <ul>
+                    <li><strong>Todo lo del Oro, más:</strong></li>
+                    <li><strong>Plano Digital:</strong> Croquis interactivo de la distribución del salón.</li>
+                    <li><strong>Galería de Fotos:</strong> Álbum de los novios/festejados (hasta 30 fotos de estudio).</li>
+                    <li><strong>Confirmación (RSVP):</strong> Formulario avanzado con base de Excel y control de alergias.</li>
+                    <li><strong>Dress Code & Hoteles:</strong> Recomendaciones completas para los invitados foráneos.</li>
+                    <li><strong>Efectos Premium:</strong> Contador regresivo en vivo y efectos visuales especiales.</li>
+                </ul>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=2069&auto=format&fit=crop" alt="Luxurious wedding reception hall">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Table -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">Paquetes y Precios</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paquete</th>
+                        <th>Capacidad del Evento</th>
+                        <th>Inversión</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Paquete Plata</strong></td>
+                        <td>Hasta 100 invitados</td>
+                        <td class="gold-text">$1,800 MXN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paquete Oro</strong></td>
+                        <td>Hasta 250 invitados</td>
+                        <td class="gold-text">$3,500 MXN</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paquete Diamante</strong></td>
+                        <td>Hasta 500 invitados</td>
+                        <td class="gold-text">$6,000 MXN</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top: 40px; font-size: 16px; color: #6b7280; text-align: center; max-width: 900px;">
+            * Nuestros servicios son una inversión única y garantizada. Todos los paquetes incluyen personalización temática de colores, alojamiento en servidores dedicados y disponibilidad ininterrumpida de los pases el día del evento.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 8: Tiled_Images -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">La Mejor Experiencia</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="image-tile">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Event planner meeting client">
+                </div>
+                <p><strong>Soporte Total</strong><br>Nos encargamos del diseño, programación de códigos QR y validación de bases de datos. Usted solo se dedica a disfrutar su día.</p>
+            </div>
+            <div class="image-tile">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1505362892271-e945c92842de?q=80&w=2069&auto=format&fit=crop" alt="Elegant business desk">
+                </div>
+                <p><strong>Ahorro Inteligente</strong><br>Una inversión menor al costo logístico de las invitaciones tradicionales de papel, pero con un impacto diez veces más deslumbrante.</p>
+            </div>
+            <div class="image-tile">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Scanning QR code at entrance">
+                </div>
+                <p><strong>Protocolo Impecable</strong><br>Acelera el ingreso al salón, evita el caos de las libretas con rayones y dale a tus invitados una bienvenida sofisticada desde el minuto uno.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+```
